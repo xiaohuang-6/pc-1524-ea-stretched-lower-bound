@@ -1,0 +1,39 @@
+# PC-1524 Research and Verification Log
+
+All timestamps are approximate UTC session order; exact compute runs execute on Slurm CPU nodes.
+
+## 1. Duplicate check and literature framing
+- Queried `OpenRSI-Foundation/physics-commons` (`--state all`) for `PC-1524` and `PC-1524 in:title`.
+- Found two prior accepted `AI-checked` solutions and one review:
+  - `#2598` (Denis Titov, 18 Dec 2026): proved that a positive limsup probability of two independent fair starts meeting by $C N \log N$ single-site updates forces $\beta < \beta_F(d)$ ($d = 2, 3$) and hence paramagnetism; ruled out $O(N \log N)$ meeting with probability $\ge 1 - \exp(-N^{1-o(1)})$.
+  - `#2600` (Xinglang Zhang & Zhiqing Cui review of `#2598`, 18 Dec 2026): sharpened the insertion constant from 3 to 1 and derived a sharper weighted projection inequality.
+  - `#2613` (Xinglang Zhang & Zhiqing Cui, 18 Dec 2026): improved the time-scale lower bound to $N(\log N)^\gamma$ with $\gamma = 15/8$ ($d=2, \beta=\beta_F$), $\gamma = 109/108$ ($d=3, \beta=\beta_F$), and $\gamma = 2$ ($d=2, 3, \beta > \beta_F$), with failure probability $\le \exp(-\sqrt{N})$. Explicitly disclaimed sharpness.
+- Inspected primary sources:
+  - Hukushima & Krauth (`arXiv:2410.05544v1`; journal DOI `10.3389/fphy.2024.1507250`, 2025): rendered Eqs. (14)–(19) and Table 1 to PNG and visually inspected.
+  - Peron & Budzynski (`arXiv:2610.37300v1`, 27 Oct 2026): rendered pp. 6 and 12 to PNG and visually inspected.
+  - Crossref-verified DOIs for Bernard–Chanal–Krauth (2010), Timar (2013), Deuschel–Pisztora (1996), Forgacs (1980).
+
+## 2. Idea evolution: breaking $N(\log N)^2$ to stretched-exponential $N \exp(c (\log N)^{(d-1)/d})$
+- First observation: `#2613` obtains only $(\log N)^2$ for $\beta > \beta_F$ because its linear anchor average has squared-jump energy $O(\ell^{-d})$. Replacing it with an odd magnetization-sign observable $F(\sigma) = \operatorname{sign}(M_\Lambda(\sigma))$ on a pure cube $\Lambda = [1, \ell]^d$ shrinks the jump energy to $O(\ell^d e^{-c_1 \ell^{d-1}})$, yielding $t \sim \exp(c (\log N)^{(d-1)/d})$!
+- Obstruction: an unshielded pure cube $\Lambda$ with arbitrary exterior spins admits Dobrushin boundary conditions (top $+$, bottom $-$) whose boundary energy gain equals the internal domain-wall cost $2\beta\ell^{d-1}$.
+- Breakthrough (Theorem 1): surround each flat face $F_a$ of $\Lambda$ (even $\ell$) with an $R$-layer antiferromagnetic prism collar ($J_{\mathrm{tan}} = -1$, $J_{\mathrm{rad}} = +1$). Under the bipartite gauge transform $\tilde y_v^{(r)} = \varepsilon_v y_v^{(r)}$, the collar becomes a zero-frustration $R$-layer ferromagnet in staggered fields. An exact layer-collapsing inequality plus generalized bipartite boundary identity bounds the ground-state sensitivity to $\mathbf{s}$ uniformly over all $\mathbf{h} \in \{\pm 1\}^V$!
+- Matching order-optimality (Theorem 4): the largest all-$+1$ (resp. unfrustrated) cube in $(\mathbb{Z}/L\mathbb{Z})^d$ has side $\ell_{\max} = (1+o(1))(\log_2 N / d)^{1/d}$ (resp. $(1+o(1))(\log_2 N / (d-1))^{1/d}$), so the free-boundary droplet barrier scales as $\exp(\Theta((\log N)^{(d-1)/d}))$. Our exponent $(d-1)/d$ is order-optimal!
+
+## 3. Caught and fixed bugs during derivation & implementation
+1. **1-layer AF collar counterexample:** initially conjectured $|f(+1; h) - f(-1; h)| \le 2$ for a 1-layer AF chain; exhaustive DP at $m = 6, 8, 10, 12$ falsified it immediately and discovered the exact period-3 witness `[-1, +1, -1]` giving ratio $2/3$ per site.
+2. **2-layer AF-AF staggered-domain counterexample:** random hill climbing up to $m=24$ initially suggested $|E(+1)-E(-1)| \le 4$; analytical gauge-transformed algebra predicted a period-$2(2R+1)$ staggered-domain witness $\tilde h = (+1^{2R+1}, -1^{2R+1})$, immediately verified to give exact ratio $2/(2R+1) = 2/5$ at $R=2, m=20$.
+3. **1-layer AF sheet in $d=3$:** gave ratio $1$ per boundary site, times $\frac{1}{2}\cdot 6\ell^2 = 3\ell^2 > 2\ell^2$, failing on a 3D cube; replaced by the general $R$-layer prism shield ($R=4$ in $d=3$, $R=6$ in $d=2$).
+4. **Lemma 1.3 `E_G` coefficient:** initial mental algebra gave $\frac{2kR}{kR-1} E_G$; careful SymPy expansion caught the exact coefficient $\frac{2kR + 2}{kR - 1} E_G$.
+5. **Peierls contour counting:** replaced a naive $2^{|E(\Lambda)|}$ bound (volume entropy!) with an exact plaquette-component decomposition $\Gamma(\sigma) = \Gamma_{\mathrm{bdry}} \sqcup \Gamma_{\mathrm{int}}$, cancelling closed contours in numerator against the denominator and bounding $\mathcal{E}_*^c$ via a dyadic-bin Peierls argument with Loomis–Whitney isoperimetry.
+6. **`pdftotext` drop in HK Eq. (18):** raw text extraction dropped `- 1` inside $\frac{1}{4}\log(\frac{2d}{d-1}-1)$, making it look like a 32.2% bug at $d=3$. Rendering page 9 of `arXiv:2410.05544v1` to PNG and inspecting visually proved Eq. (18) is exact; avoided a false bug claim!
+7. **Heat-bath peak step parity in `prove_theorem_5.py`:** while drafting `symbolic_dobrushin_series()`, tested `h = -1 -> +1` expecting $\frac{1}{2}\tanh(2\beta)$; SymPy distinguishes odd degree ($h=-1 \to +1$ gives $\tanh\beta$) from even degree on $\mathbb{Z}^d$ ($h=0 \to +2$ gives $\frac{1}{2}\tanh(2\beta)$). Fixed explicitly before running.
+8. **3D cube-edge overlap:** noticed each of the $12(\ell-1)$ cube edges lies in 2 faces of $\Lambda$, giving $\sum_{a=1}^6 |\partial_{F_a} s| \le |\Gamma_{\mathrm{tan}}(\sigma)| + 12\ell$ (not $2|\Gamma_{\mathrm{tan}}|$), preserving $c_{\mathrm{tan}} < 2$ in $d=3$.
+9. **Directed vs undirected canonical-path load (Slurm job `64139915`):** the first compute-node run tripped `CERTIFICATE FAILURE: 3D canonical path load exceeded at m=4` because `counts` keyed undirected edges (combining `u->v` and `v->u` into one bucket of capacity $m^{d+1}/2$) rather than directed edges (capacity $m^{d+1}/4$). Fixed the edge key to `(axis, base, dir, other_coords)` and clarified "directed edge from $A'$ to $A'^c$" in `proof.md` Lemma 2.1.
+10. **SymPy hyperbolic normalization (`64140259`):** `prove_theorem_5.py` raised `odd peak != tanh(beta)` because `sp.simplify` kept `1/(1+exp(-2*beta))` and `tanh(beta)` in mixed form; fixed by applying `.rewrite(sp.exp)` before `sp.simplify`. Also replaced 3 non-200 publisher DOI links (403/503) in `audit_literature.py` with HTTP-200 `arXiv:1010.1195` and `arXiv:0711.1713` (and plain-text DOI for Deuschel–Pisztora 1996).
+11. **`T_path` Laurent coefficient (`64140473`):** SymPy caught `-44/(945 d^5)` (mental factor-of-2 error); exact coefficient is `-88/(945 d^5)`. Fixed in `prove_theorem_5.py` and `proof.md`.
+12. **Self-triggered hygiene leak in `tamper_tests.py` (`64143226`):** All theorems T1–T5, `audit_literature.py`, zero-warning ISO C++17 cross-check (`65,536` $m=8,R=2$ pairs, `65,536` $4\times 4$ isoperimetry subsets, `4x4` MC `42.648/96.3525/429.838`), optimization refusal (`exit 2`), and double-run determinism passed on the compute node. The hygiene gate caught the literal forbidden path sample inside `tamper_tests.py` test `T19`; split string construction so zero forbidden literals appear in any repo file outside `check_manifest.py`.
+
+## 4. Open limitations
+- Theorem 3 is proved strictly for $\beta \ge \beta_0(2) = 21$ and $\beta \ge \beta_0(3) = 24$ (100% self-contained, zero external phase-transition theorems). Closing the intermediate range $\beta \in (\beta_F(d), \beta_0(d))$ at the stretched-exponential scale remains open; finite-width ($m=6$) transfer-matrix evidence for a 2D Villain fully frustrated collar is reported honestly as numerical motivation only.
+- The asymptotic crossover size $N_*$ where $\exp(c(\log N)^{(d-1)/d}) > (\log N)^2$ is astronomically large; no claim is made about finite-size onset at $L \le 128$.
+- Determining the exact sharp constant $c(d, \beta)$ and the true finite-dimensional spin-glass transition $T_{\mathrm{SG}}$ remain open.

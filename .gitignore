@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pyo
+*.o
+cpp/crosscheck
+data/tamper_report.json

@@ -1,0 +1,273 @@
+{
+  "audit": "PC-1524 Dynamic Primary-Source Audit",
+  "checked_by_calculation": [
+    {
+      "claim": "d=2 T_path printed as 3.640... vs exact 4/ln(3)",
+      "computed": {
+        "lower": 3.6409569065073497,
+        "mid": 3.6409569065073497,
+        "rad": "1.120e-80",
+        "str": "3.640956906507350",
+        "upper": 3.6409569065073497
+      },
+      "flagged": false,
+      "id": "AUD-01",
+      "printed": "3.640",
+      "rel_error": 0.0002628864,
+      "source": "arXiv:2410.05544v1 Table 1 (PNG inspected)",
+      "tol_rel": 0.0005
+    },
+    {
+      "claim": "d=3 T_path printed as 5.770... vs exact 4/ln(2)",
+      "computed": {
+        "lower": 5.7707801635558535,
+        "mid": 5.7707801635558535,
+        "rad": "9.531e-81",
+        "str": "5.770780163555854",
+        "upper": 5.7707801635558535
+      },
+      "flagged": false,
+      "id": "AUD-02",
+      "printed": "5.770",
+      "rel_error": 0.0001352103,
+      "source": "arXiv:2410.05544v1 Table 1 (PNG inspected)",
+      "tol_rel": 0.0005
+    },
+    {
+      "claim": "d=2 T_coup(random) = 1/0.5796 vs Table 1 1.72... (truncation)",
+      "computed": {
+        "lower": 1.725327812284334,
+        "mid": 1.725327812284334,
+        "rad": "3.132e-81",
+        "str": "1.725327812284334",
+        "upper": 1.725327812284334
+      },
+      "flagged": false,
+      "id": "AUD-03",
+      "printed": "1.72",
+      "rel_error": 0.003097565,
+      "source": "arXiv:2410.05544v1 Fig. 6 vs Table 1",
+      "tol_rel": 0.005
+    },
+    {
+      "claim": "d=3 T_coup(random) = 1/0.2543 vs Table 1 3.93... (rounding/trunc)",
+      "computed": {
+        "lower": 3.9323633503735747,
+        "mid": 3.9323633503735747,
+        "rad": "5.228e-81",
+        "str": "3.932363350373575",
+        "upper": 3.9323633503735747
+      },
+      "flagged": false,
+      "id": "AUD-04",
+      "printed": "3.93",
+      "rel_error": 0.0006013614,
+      "source": "arXiv:2410.05544v1 Fig. 5 vs Table 1",
+      "tol_rel": 0.002
+    },
+    {
+      "claim": "PB single-edge bound 2d*tanh(beta_PB/2)<1 at d=2 gives T=3.9152 vs exact Dobrushin d*tanh(2*beta)<1 T=3.6410",
+      "computed": {
+        "lower": 3.9152303779424353,
+        "mid": 3.9152303779424353,
+        "rad": "1.321e-80",
+        "str": "3.915230377942435",
+        "upper": 3.9152303779424353
+      },
+      "flagged": true,
+      "id": "AUD-05",
+      "printed": "3.640956906507350",
+      "rel_error": 0.07533005,
+      "source": "arXiv:2610.37300v1 Eq. (10) (PNG inspected) vs PC-1524 card",
+      "tol_rel": 0.01
+    },
+    {
+      "claim": "PB single-edge bound at d=3 gives T=5.9440 vs exact Dobrushin T=5.7708",
+      "computed": {
+        "lower": 5.944026823976923,
+        "mid": 5.944026823976923,
+        "rad": "2.857e-80",
+        "str": "5.944026823976923",
+        "upper": 5.944026823976923
+      },
+      "flagged": true,
+      "id": "AUD-06",
+      "printed": "5.770780163555854",
+      "rel_error": 0.03002136,
+      "source": "arXiv:2610.37300v1 Eq. (10) (PNG inspected) vs PC-1524 card",
+      "tol_rel": 0.01
+    },
+    {
+      "claim": "beta_ferro_PB(d=2) = ln(1+sqrt(2)) vs printed 0.8814",
+      "computed": {
+        "lower": 0.881373587019543,
+        "mid": 0.881373587019543,
+        "rad": "3.674e-81",
+        "str": "0.8813735870195430",
+        "upper": 0.881373587019543
+      },
+      "flagged": false,
+      "id": "AUD-07",
+      "printed": "0.8814",
+      "rel_error": 2.996708e-05,
+      "source": "arXiv:2610.37300v1 Sec. 2.1.2",
+      "tol_rel": 0.0001
+    },
+    {
+      "claim": "d=2 square lattice empirical beta_bc ~ 0.36 vs 4-regular tree uniqueness atanh(1/3) = 0.346574",
+      "computed": {
+        "lower": 0.34657359027997264,
+        "mid": 0.34657359027997264,
+        "rad": "1.137e-81",
+        "str": "0.3465735902799727",
+        "upper": 0.34657359027997264
+      },
+      "flagged": true,
+      "id": "AUD-08",
+      "printed": "0.36",
+      "rel_error": 0.03729558,
+      "source": "arXiv:2610.37300v1 p. 12 (PNG inspected)",
+      "tol_rel": 0.02
+    },
+    {
+      "claim": "d=3 cubic lattice empirical beta_bc ~ 0.20 vs 6-regular tree uniqueness atanh(1/5) = 0.202733",
+      "computed": {
+        "lower": 0.2027325540540822,
+        "mid": 0.2027325540540822,
+        "rad": "5.711e-82",
+        "str": "0.2027325540540822",
+        "upper": 0.2027325540540822
+      },
+      "flagged": false,
+      "id": "AUD-09",
+      "printed": "0.20",
+      "rel_error": 0.01366277,
+      "source": "arXiv:2610.37300v1 p. 12 (PNG inspected)",
+      "tol_rel": 0.02
+    },
+    {
+      "claim": "d=2 critical exponent 1 + (7/4)/2 = 15/8 = 1.875",
+      "computed": {
+        "lower": 1.875,
+        "mid": 1.875,
+        "rad": "0.000e+00",
+        "str": "1.875000000000000",
+        "upper": 1.875
+      },
+      "flagged": false,
+      "id": "AUD-10",
+      "printed": "1.875",
+      "rel_error": 0.0,
+      "source": "OpenRSI #2613 proof.pdf p. 1",
+      "tol_rel": 1e-12
+    },
+    {
+      "claim": "d=3 critical exponent 1 + (1/36)/3 = 109/108",
+      "computed": {
+        "lower": 1.0092592592592593,
+        "mid": 1.0092592592592593,
+        "rad": "2.119e-81",
+        "str": "1.009259259259259",
+        "upper": 1.0092592592592593
+      },
+      "flagged": false,
+      "id": "AUD-11",
+      "printed": "1.009259259259259",
+      "rel_error": 2.568807e-16,
+      "source": "OpenRSI #2613 proof.pdf p. 1",
+      "tol_rel": 1e-12
+    },
+    {
+      "claim": "d=3 printed (1/4)*ln(2d/(d-1) - 1) vs 1/5.7707802",
+      "computed": {
+        "lower": 0.17328679513998632,
+        "mid": 0.17328679513998632,
+        "rad": "3.294e-83",
+        "str": "0.1732867951399863",
+        "upper": 0.17328679513998632
+      },
+      "flagged": false,
+      "id": "AUD-12",
+      "printed": "0.1732867951399863",
+      "rel_error": 1.578557e-16,
+      "source": "arXiv:2410.05544v1 Eq. (18) (PNG inspected; pdftotext dropped '- 1')",
+      "tol_rel": 1e-12
+    }
+  ],
+  "flagged_count": 3,
+  "flagged_ids": [
+    "AUD-05",
+    "AUD-06",
+    "AUD-08"
+  ],
+  "manual_reading_count": 13,
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "note": "Hukushima & Krauth (2025), Frontiers in Physics (Crossref verified 2025-02-13); journal version of arXiv:2410.05544v1 posing PC-1524.",
+      "source": "https://doi.org/10.3389/fphy.2024.1507250"
+    },
+    {
+      "id": "MAN-02",
+      "note": "Peron & Budzynski (27 Oct 2026); establishes O(n log n) single-site bounding chain under Dobrushin condition and G(n,d/n) Gaussian block bounding chain.",
+      "source": "https://arxiv.org/abs/2610.37300"
+    },
+    {
+      "id": "MAN-03",
+      "note": "Titov (18 Dec 2026, accepted AI-checked); rules out O(N log N) two-fair-start coalescence for beta >= beta_F(d) in d=2,3 via two-scale cones, entropy, and spectral test.",
+      "source": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2598"
+    },
+    {
+      "id": "MAN-04",
+      "note": "Zhang & Cui review of #2598 (18 Dec 2026); sharpens insertion constant from 3 to 1 and derives weighted projection split.",
+      "source": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2600"
+    },
+    {
+      "id": "MAN-05",
+      "note": "Zhang & Cui (18 Dec 2026, accepted AI-checked); extends #2598 to N*(log N)^gamma (15/8, 109/108 at beta_F; 2 for beta > beta_F); explicitly claims no sharpness.",
+      "source": "https://github.com/OpenRSI-Foundation/physics-commons/issues/2613"
+    },
+    {
+      "id": "MAN-06",
+      "note": "Bernard, Chanal & Krauth (2010), EPL 92, 60004 (DOI 10.1209/0295-5075/92/60004 Crossref verified); links damage spreading and random-share coupling.",
+      "source": "https://arxiv.org/abs/1010.1195"
+    },
+    {
+      "id": "MAN-07",
+      "note": "Timar (2011 v2; Proc. AMS 141, 2013, pp. 475-480; DOI 10.1090/S0002-9939-2012-11333-4 Crossref verified); Lemma 1 proves plaquette-connectivity of minimal edge cuts in Z^d.",
+      "source": "https://arxiv.org/abs/0711.1713"
+    },
+    {
+      "id": "MAN-08",
+      "note": "Deuschel & Pisztora (1996), Probab. Theory Relat. Fields (Crossref verified); background on surface-order large deviations.",
+      "source": "DOI:10.1007/BF01198162"
+    },
+    {
+      "id": "MAN-09",
+      "note": "Forgacs (1980), Phys. Rev. B 22, 4473 (Crossref verified); 2D Villain fully frustrated Ising model correlation decay background.",
+      "source": "https://doi.org/10.1103/PhysRevB.22.4473"
+    },
+    {
+      "id": "MAN-10",
+      "note": "Duminil-Copin & Tassion (2015, v3 2018); sharpness of phase transition for Ising model (used in #2598/#2613 for paramagnetism when beta < beta_F).",
+      "source": "https://arxiv.org/abs/1502.03050"
+    },
+    {
+      "id": "MAN-11",
+      "note": "Raoufi (2017); translation-invariant Gibbs states of Ising model (used in #2598).",
+      "source": "https://arxiv.org/abs/1710.07608"
+    },
+    {
+      "id": "MAN-12",
+      "note": "Itoi, Mukaida & Tasaki (2023, v2 2024); Griffiths-type theorems for short-range spin glass models.",
+      "source": "https://arxiv.org/abs/2310.04775"
+    },
+    {
+      "id": "MAN-13",
+      "note": "De Santis (2002), Ann. IHP Probab. Stat. 38(5), 681-710; Glauber dynamics spectral-gap slowdown in spin glasses (does not bound two-fair-start coalescence).",
+      "source": "https://www.numdam.org/item/AIHPB_2002__38_5_681_0.pdf"
+    }
+  ],
+  "precision_dps": 80,
+  "total_calculated_checks": 12
+}
